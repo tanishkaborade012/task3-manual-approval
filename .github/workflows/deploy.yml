@@ -1,0 +1,23 @@
+name: Manual Approval Demo
+
+on:  
+  push:
+    branches: 
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build step
+        run: echo "Build completed successfully"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Deploy step
+        run: echo "Deploying to production"
+    
